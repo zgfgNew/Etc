@@ -1,0 +1,148 @@
+How to decode CBOR 1.3.6.1.4.1.11129.2.1.30 wxtension from an RKP KB file,
+eg. from TAKR-54, downloaded from:
+https://keybox.kowx712.cc/
+
+1) Open RKP KB file, copy the first PEM certificate:
+                    -----BEGIN CERTIFICATE-----
+                    MIICOTCCAd6gAwIBAgIRAJLx9adebMKe/XmvZoK9u6cwCgYIKoZIzj0EAwIwKTET
+                    MBEGA1UEChMKR29vZ2xlIExMQzESMBAGA1UEAxMJRHJvaWQgQ0EzMB4XDTI2MTIw
+                    MTAzNDUwNFoXDTI2MTIxMzE2MjUzMlowOTEMMAoGA1UEChMDVEVFMSkwJwYDVQQD
+                    EyA5MmYxZjVhNzVlNmNjMjllZmQ3OWFmNjY4MmJkYmJhNzBZMBMGByqGSM49AgEG
+                    CCqGSM49AwEHA0IABJStjd8GDalax8Hbwe0Ll8IjdVx2M+52v6qdP0aizvaKLk2x
+                    qivx0mjeHwCEgceF41o+nMwslLjrRmhKhCIaOySjgdYwgdMwHQYDVR0OBBYEFCpi
+                    osQx1w4i4H671qfPNqUyNLTTMB8GA1UdIwQYMBaAFHOAnaYN8JYceMUsv9OCnsvq
+                    a8hhMA8GA1UdEwEB/wQFMAMBAf8wDgYDVR0PAQH/BAQDAgIEMHAGCisGAQQB1nkC
+                    AR4EYqMBAQNnT25lUGx1cwWjAWhBUFBST1ZFRAJ4QDQ3ZWY1ZTI3MmJjMTBkZTEy
+                    NDk0Y2NiYzYzY2Q5YTM0OTNhZDViYWE0N2UwZTMzZjJmY2VhOThhYTM4NmYwZjcG
+                    ZVBIT05FMAoGCCqGSM49BAMCA0kAMEYCIQC5Ze+IfY7S8jHyoyEHAAvxYboTmtRY
+                    MnJP3yAi091rlwIhAPDtghlY96QDszaRbnkHreP3eNS3lbMMrE3cdRssjqO6
+                    -----END CERTIFICATE-----
+
+Paste into this PEM Decoder:
+https://www.ipvoid.com/pem-decoder/
+
+Decode, and read how long is the CBOR extension:
+1.3.6.1.4.1.11129.2.1.30        98 bytes
+
+2) Paste the same certificate also to this SSL Certificate Decoder:
+https://www.dev-toolbox.tech/tools/ssl-certificate-decoder
+
+Decode and find the CBOR extension bytes - unfortunately, if too long, it will cut off:
+1.3.6.1.4.1.11129.2.1.30
+A3 01 01 03 67 4F 6E 65 50 6C 75 73 05 A3 01 68 41 50 50 52 4F 56 45 44 02 78 40 34 37 65 66 35 65 32 37 32 62 63 31 30 ...
+
+3) Now, paste just the Base64 content from the certificate:
+                    MIICOTCCAd6gAwIBAgIRAJLx9adebMKe/XmvZoK9u6cwCgYIKoZIzj0EAwIwKTET
+                    MBEGA1UEChMKR29vZ2xlIExMQzESMBAGA1UEAxMJRHJvaWQgQ0EzMB4XDTI2MTIw
+                    MTAzNDUwNFoXDTI2MTIxMzE2MjUzMlowOTEMMAoGA1UEChMDVEVFMSkwJwYDVQQD
+                    EyA5MmYxZjVhNzVlNmNjMjllZmQ3OWFmNjY4MmJkYmJhNzBZMBMGByqGSM49AgEG
+                    CCqGSM49AwEHA0IABJStjd8GDalax8Hbwe0Ll8IjdVx2M+52v6qdP0aizvaKLk2x
+                    qivx0mjeHwCEgceF41o+nMwslLjrRmhKhCIaOySjgdYwgdMwHQYDVR0OBBYEFCpi
+                    osQx1w4i4H671qfPNqUyNLTTMB8GA1UdIwQYMBaAFHOAnaYN8JYceMUsv9OCnsvq
+                    a8hhMA8GA1UdEwEB/wQFMAMBAf8wDgYDVR0PAQH/BAQDAgIEMHAGCisGAQQB1nkC
+                    AR4EYqMBAQNnT25lUGx1cwWjAWhBUFBST1ZFRAJ4QDQ3ZWY1ZTI3MmJjMTBkZTEy
+                    NDk0Y2NiYzYzY2Q5YTM0OTNhZDViYWE0N2UwZTMzZjJmY2VhOThhYTM4NmYwZjcG
+                    ZVBIT05FMAoGCCqGSM49BAMCA0kAMEYCIQC5Ze+IfY7S8jHyoyEHAAvxYboTmtRY
+                    MnJP3yAi091rlwIhAPDtghlY96QDszaRbnkHreP3eNS3lbMMrE3cdRssjqO6
+
+into the Base64 to Hex converter:
+https://base64.guru/converter/decode/hex
+
+Convert:
+30820239308201dea00302010202110092f1f5a75e6cc29efd79af6682bdbba7300a06082a8648ce3d040302302931133011060355040a130a476f6f676c65204c4c43311230100603550403130944726f696420434133301e170d3236313230313033343530345a170d3236313231333136323533325a3039310c300a060355040a1303544545312930270603550403132039326631663561373565366363323965666437396166363638326264626261373059301306072a8648ce3d020106082a8648ce3d0301070342000494ad8ddf060da95ac7c1dbc1ed0b97c223755c7633ee76bfaa9d3f46a2cef68a2e4db1aa2bf1d268de1f008481c785e35a3e9ccc2c94b8eb46684a84221a3b24a381d63081d3301d0603551d0e041604142a62a2c431d70e22e07ebbd6a7cf36a53234b4d3301f0603551d2304183016801473809da60df0961c78c52cbfd3829ecbea6bc861300f0603551d130101ff040530030101ff300e0603551d0f0101ff0404030202043070060a2b06010401d67902011e0462a3010103674f6e65506c757305a30168415050524f56454402784034376566356532373262633130646531323439346363626336336364396133343933616435626161343765306533336632666365613938616133383666306637066550484f4e45300a06082a8648ce3d0403020349003046022100b965ef887d8ed2f231f2a32107000bf161ba139ad45832724fdf2022d3dd6b97022100f0ed821958f7a403b336916e7907ade3f778d4b795b30cac4ddc751b2c8ea3ba
+
+4) From that converted Hex string from step (3),
+find the substring started with the offset from step (2) and with the length from step (1):
+A3 01 01 03 67 4F 6E 65 50 6C 75 73 05 A3 01 68 41 50 50 52 4F 56 45 44 02 78 40 34 37 65 66 35 65 32 37 32 62 63 31 30 64 65 31 32 34 39 34 63 63 62 63 36 33 63 64 39 61 33 34 39 33 61 64 35 62 61 61 34 37 65 30 65 33 33 66 32 66 63 65 61 39 38 61 61 33 38 36 66 30 66 37 06 65 50 48 4F 4E 45
+
+and paste into CBOR to JSON Converter:
+https://cbor.williamchong.cloud/
+
+Convert and read:
+{
+  "1": 1,
+  "3": "OnePlus",
+  "5": {
+    "1": "APPROVED",
+    "2": "47ef5e272bc10de12494ccbc63cd9a3493ad5baa47e0e33f2fcea98aa386f0f7",
+    "6": "PHONE"
+  }
+}
+
+Similarly, the other RKP KBs will give:
+
+TAKR-48:
+{
+  "1": 8,
+  "3": "OnePlus",
+  "5": {
+    "1": "APPROVED",
+    "2": "8fb3370966fb8db9cab2554587d92f0096aef6fd4b48308bee768f7fbff3d34e",
+    "6": "TABLET"
+  }
+}
+
+TAKR-49:
+{
+  "1": 2,
+  "3": "Nothing",
+  "5": {
+    "1": "APPROVED",
+    "2": "d3caac3bf910025bdf5cd56f0a4929076cf7499fac595bf03d3d93d0fc4742c4",
+    "6": "PHONE"
+  }
+}
+
+TAKR-50:
+{
+  "1": 8,
+  "3": "OnePlus",
+  "5": {
+    "1": "APPROVED",
+    "2": "8fb3370966fb8db9cab2554587d92f0096aef6fd4b48308bee768f7fbff3d34e",
+    "6": "TABLET"
+  }
+}
+
+TAKR-51:
+{
+  "1": 16,
+  "3": "Xiaomi",
+  "5": {
+    "1": "NOT_APPROVED"
+  }
+}
+
+TAKR-52:
+{
+  "1": 64,
+  "3": "Xiaomi",
+  "5": {
+    "1": "NOT_APPROVED"
+  }
+}
+
+TAKR-53:
+{
+  "1": 1,
+  "3": "OnePlus",
+  "5": {
+    "1": "APPROVED",
+    "2": "b79545c17194acd07b896aa2ecfce830024f6009b103557572d964f1419674b9",
+    "6": "PHONE"
+  }
+}
+
+TAKR-55:
+{
+  "1": 4194304,
+  "3": "Google",
+  "5": {
+    "1": "NOT_APPROVED"
+  }
+}
+
+For example, from TAKR-48 we read that it was created from OnePlus (field 3) TABLET (field 5.6)
+and that 8 (field 1) certificates were issued during the last 30 days
+
+Basically, you can read the same information from the KA app, just that KA aapp does not decode/show also the useful field 5.6 (PHONE or TABLET) - present in five of eight currently available TAKR RKP KB files

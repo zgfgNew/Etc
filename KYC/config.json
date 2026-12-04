@@ -2,7 +2,7 @@
   "version": 1,
   "profiles": {
     "PI": {
-      "keybox": "takr41-keybox.xml",
+      "keybox": "takr54-OnePlus-keybox.xml",
       "mode": "patch",
       "patchLevel": {
         "system": "YYYY-MM",
@@ -21,12 +21,14 @@
       "imei2": "",
       "apps": [
         "com.android.vending",
-        "io.github.vvb2060.keyattestation"
+        "io.github.vvb2060.keyattestation",
+        "android"
       ],
-      "autoIncludeNewApps": false
+      "autoIncludeNewApps": false,
+      "applyProperties": false
     },
     "Legacy-PI": {
-      "keybox": "takr41-keybox.xml",
+      "keybox": "takr54-OnePlus-keybox.xml",
       "mode": "patch",
       "patchLevel": {
         "system": "no",
@@ -46,7 +48,8 @@
       "apps": [
         "com.google.android.gms"
       ],
-      "autoIncludeNewApps": false
+      "autoIncludeNewApps": false,
+      "applyProperties": false
     }
   }
 }
