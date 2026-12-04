@@ -149,7 +149,7 @@ myPrint "KeyBox file: $KB, Encoding=$Encoding";
 # treating UTF-8 files as ASCII and other encodings (like UTF-16 LE BOM, etc) as data.
 # Also, iconv fails to convert data to ASCII.
 # Tricky Store, Key Attestation, etc, require UTF-8 file encoding.
-TMP="_keybox.tmp.txt";
+Name=$(echo "$myKB" | sed 's!.xml[ \t]*$!!');
 TMP="$myKB.tmp";  # Uncomment myRemove "$TMP" in Clean() to inspect the reformatted temporary copy
 rm -f "$TMP";
 if [ "$myKB" == "$KB" -a -n "$Encoding" -a "$Encoding" != "UTF-8" -a "$Encoding" != "ASCII" ]; then
@@ -197,7 +197,7 @@ else
 fi;
 
 # Convert KB to P7B format
-P7B="_keybox.p7b";
+P7B="$Name.p7b";
 rm -f "$P7B";
 myOpenSSL crl2pkcs7 -nocrl -certfile "$TMP" -out "$P7B";
 
@@ -206,7 +206,7 @@ if [ ! -f "$P7B" ]; then
 fi;
 
 # Dump KB to CER format
-CER="_keybox.cer.txt";
+CER="$Name.cer.txt";
 rm -f "$CER";
 myOpenSSL pkcs7 -print_certs -text -in "$P7B" -out "$CER";
 
@@ -215,28 +215,33 @@ if [ ! -f "$CER" ]; then
 fi;
 
 # Extract info from KB to text file
-Name=$(echo "$myKB" | sed 's!.xml[ \t]*$!!');
 TXT="$Name.txt";
 myPrint "Dump file: $TXT";
 rm -f "$TXT";
 myPrint "KeyBox file: $KB" >> "$TXT";
 
-# OpenSSL prints Signature Algorithm twice per certificate: only the first one is taken, the one that follows the Serial Number (the serial is either on the next
-# line or, when short, on the same line), the second one stays as 'Signature Algorithm:' and is not selected
+# OpenSSL prints Signature Algorithm twice: dump the first
 cat "$CER" | sed 's/^[ \t]*//' | \
   sed -e '/^Serial Number:[ \t]*$/{N;N;s/^Serial Number:[ \t]*\n\(.*\)\nSignature Algorithm:[ \t]*/Serial Number: \1\nSignature: /}' \
       -e '/^Serial Number:/{N;s/\nSignature Algorithm:[ \t]*/\nSignature: /}' | \
   grep -Es '^Certificate:|^Serial Number:|^Signature:|^Issuer:|^Not Before|^Not After|^Subject:|^Public Key Algorithm:|^Public-Key:|^RSA Public-Key:|^CA:' | \
   sed 's/^RSA Public-Key:/Public-Key:/' | \
-  sed '/^Public Key Algorithm:/N;s/^Public Key Algorithm:[ \t]*\(.*\)\n[ \t]*Public-Key:[ \t]*(\([0-9]*\) bit)/Public Key: \1 (\2 bit)/' | \
+  sed '/^Public Key Algorithm:/N;s/^Public Key Algorithm:[ \t]*\(.*\)\n[ \t]*Public-Key:[ \t]*(\([0-9]*\) bit)/Public Key Algorithm: \1 (\2 bit)/' | \
+  sed 's/^Signature:/Signature Algorithm:/' | \
   sed 's/^keyid://' | \
   sed 's/^Not After :/Not After:/' | \
   sed 's/^/  /' | sed 's/^[ ]*Certificate:/\nCERTIFICATE:/' >> "$TXT";
 echo "" >> "$TXT";
 
-# Extract Algorithms
-AlgorithmsList=$(cat "$TXT" | grep 'Public Key:' | \
-  sed 's/^.*Public Key://' | sed 's/ (.*$//' | sed 's/^[ ]*//' | sed 's/ /_/g');
+KnownManufacturersList='Google|OnePlus|Nothing|Xiaomi|nubia|LENOVO|realme'
+# Extract Manufacturers
+ManufacturersList=$(cat "$CER" | sed 's/^[ \t]*//' | \
+  grep -A1 '1\.3\.6\.1\.4\.1\.11129\.2\.1\.30:' | \
+  grep -Eio "($KnownManufacturersList)");
+
+# Extract Public Key Algorithms
+AlgorithmsList=$(cat "$TXT" | grep 'Public Key Algorithm:' | \
+  sed 's/^.*Public Key Algorithm://' | sed 's/ (.*$//' | sed 's/^[ ]*//' | sed 's/ /_/g');
 
 if [ -z "$AlgorithmsList" ]; then
   myWarn "Public Key Algorithms not extracted" >> "$TXT";
@@ -419,6 +424,12 @@ if [ -z "$NABest" -o -z "$NBBest" ]; then
 #    myError "No valid ECDSA or RSA certificate found";
     myWarn "No valid ECDSA or RSA certificate found";
   fi;
+fi;
+
+if [ -n "$ManufacturersList" ]; then
+  set -- $ManufacturersList;
+  Manufacturer="$1";
+  myPrint "Manufacturer: $Manufacturer" >> "$TXT";
 fi;
 
 myPrint "KeyBox valid since $NBBest" >> "$TXT";
