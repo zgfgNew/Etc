@@ -1,85 +1,115 @@
-How to decode CBOR 1.3.6.1.4.1.11129.2.1.30 wxtension from an RKP KB file,
-eg. from TAKR-54, downloaded from:
+How to decode CBOR (Concise Binary Object Representation) 1.3.6.1.4.1.11129.2.1.30 Provisioning Information Extension from an RKP KB file,
+eg. from TAKR-61, downloaded from:
 https://keybox.kowx712.cc/
 
-1) Open RKP KB file, copy the first PEM certificate:
+1) Open RKP KB file, copy the first (leaf) PEM certificate:
                     -----BEGIN CERTIFICATE-----
-                    MIICOTCCAd6gAwIBAgIRAJLx9adebMKe/XmvZoK9u6cwCgYIKoZIzj0EAwIwKTET
-                    MBEGA1UEChMKR29vZ2xlIExMQzESMBAGA1UEAxMJRHJvaWQgQ0EzMB4XDTI2MTIw
-                    MTAzNDUwNFoXDTI2MTIxMzE2MjUzMlowOTEMMAoGA1UEChMDVEVFMSkwJwYDVQQD
-                    EyA5MmYxZjVhNzVlNmNjMjllZmQ3OWFmNjY4MmJkYmJhNzBZMBMGByqGSM49AgEG
-                    CCqGSM49AwEHA0IABJStjd8GDalax8Hbwe0Ll8IjdVx2M+52v6qdP0aizvaKLk2x
-                    qivx0mjeHwCEgceF41o+nMwslLjrRmhKhCIaOySjgdYwgdMwHQYDVR0OBBYEFCpi
-                    osQx1w4i4H671qfPNqUyNLTTMB8GA1UdIwQYMBaAFHOAnaYN8JYceMUsv9OCnsvq
-                    a8hhMA8GA1UdEwEB/wQFMAMBAf8wDgYDVR0PAQH/BAQDAgIEMHAGCisGAQQB1nkC
-                    AR4EYqMBAQNnT25lUGx1cwWjAWhBUFBST1ZFRAJ4QDQ3ZWY1ZTI3MmJjMTBkZTEy
-                    NDk0Y2NiYzYzY2Q5YTM0OTNhZDViYWE0N2UwZTMzZjJmY2VhOThhYTM4NmYwZjcG
-                    ZVBIT05FMAoGCCqGSM49BAMCA0kAMEYCIQC5Ze+IfY7S8jHyoyEHAAvxYboTmtRY
-                    MnJP3yAi091rlwIhAPDtghlY96QDszaRbnkHreP3eNS3lbMMrE3cdRssjqO6
+                    MIICQzCCAeqgAwIBAgIQeQQxx+jYVqIpMZOnKE+eWjAKBggqhkjOPQQDAjApMRMw
+                    EQYDVQQKEwpHb29nbGUgTExDMRIwEAYDVQQDEwlEcm9pZCBDQTMwHhcNMjYxMjA4
+                    MDQxMDA1WhcNMjYxMjIxMTg0NTQzWjA5MQwwCgYDVQQKEwNURUUxKTAnBgNVBAMT
+                    IDc5MDQzMWM3ZThkODU2YTIyOTMxOTNhNzI4NGY5ZTVhMFkwEwYHKoZIzj0CAQYI
+                    KoZIzj0DAQcDQgAEepEgD64WA3E9hlgtcxncf71qvxwZDnJ+pE1IbZfkeJd+SSCL
+                    0B5/GmmeBf0ThsCwrtiRdZmcsT21kLHj8v4nhaOB4zCB4DAdBgNVHQ4EFgQUNSnr
+                    XoOmr+6fy0HULVJEuvJ7Of8wHwYDVR0jBBgwFoAUlN0TYQbazfaboRhqewYO7GPG
+                    k+AwDwYDVR0TAQH/BAUwAwEB/zAOBgNVHQ8BAf8EBAMCAgQwfQYKKwYBBAHWeQIB
+                    HgRvpQECA2ZYaWFvbWkFowFoQVBQUk9WRUQCeEA3OWEyZDVmMjY0NGQ0N2UyNTli
+                    Y2NhMmNlZGRmYWY5M2FlMTJlMmU0MGQ1NDBlNjVlYWJjYTliNjU1NTUwNTg2BmVQ
+                    SE9ORQcaATUo7Qhmb3JhbmdlMAoGCCqGSM49BAMCA0cAMEQCICSk/uFU0deFgcuH
+                    3p74jO93WQiUMUF72ha6SQfw99+SAiBhbyIGrpIHTcLKXB6MSN5iySMI8f3XwA0Y
+                    CQUL8isvaw==
                     -----END CERTIFICATE-----
-
-Paste into this PEM Decoder:
-https://www.ipvoid.com/pem-decoder/
-
-Decode, and read how long is the CBOR extension:
-1.3.6.1.4.1.11129.2.1.30        98 bytes
-
-2) Paste the same certificate also to this SSL Certificate Decoder:
+                    
+Paste the certificate into the SSL Certificate Decoder:
 https://www.dev-toolbox.tech/tools/ssl-certificate-decoder
 
-Decode and find the CBOR extension bytes - unfortunately, if too long, it will cut off:
+Decode and find the CBOR extension payload converted to HEX string:
 1.3.6.1.4.1.11129.2.1.30
-A3 01 01 03 67 4F 6E 65 50 6C 75 73 05 A3 01 68 41 50 50 52 4F 56 45 44 02 78 40 34 37 65 66 35 65 32 37 32 62 63 31 30 ...
+A5 01 02 03 66 58 69 61 6F 6D 69 05 A3 01 68 41 50 50 52 4F 56 45 44 02 78 40 37 39 61 32 64 35 66 32 36 34 34 64 34 37 ...
 
-3) Now, paste just the Base64 content from the certificate:
-                    MIICOTCCAd6gAwIBAgIRAJLx9adebMKe/XmvZoK9u6cwCgYIKoZIzj0EAwIwKTET
-                    MBEGA1UEChMKR29vZ2xlIExMQzESMBAGA1UEAxMJRHJvaWQgQ0EzMB4XDTI2MTIw
-                    MTAzNDUwNFoXDTI2MTIxMzE2MjUzMlowOTEMMAoGA1UEChMDVEVFMSkwJwYDVQQD
-                    EyA5MmYxZjVhNzVlNmNjMjllZmQ3OWFmNjY4MmJkYmJhNzBZMBMGByqGSM49AgEG
-                    CCqGSM49AwEHA0IABJStjd8GDalax8Hbwe0Ll8IjdVx2M+52v6qdP0aizvaKLk2x
-                    qivx0mjeHwCEgceF41o+nMwslLjrRmhKhCIaOySjgdYwgdMwHQYDVR0OBBYEFCpi
-                    osQx1w4i4H671qfPNqUyNLTTMB8GA1UdIwQYMBaAFHOAnaYN8JYceMUsv9OCnsvq
-                    a8hhMA8GA1UdEwEB/wQFMAMBAf8wDgYDVR0PAQH/BAQDAgIEMHAGCisGAQQB1nkC
-                    AR4EYqMBAQNnT25lUGx1cwWjAWhBUFBST1ZFRAJ4QDQ3ZWY1ZTI3MmJjMTBkZTEy
-                    NDk0Y2NiYzYzY2Q5YTM0OTNhZDViYWE0N2UwZTMzZjJmY2VhOThhYTM4NmYwZjcG
-                    ZVBIT05FMAoGCCqGSM49BAMCA0kAMEYCIQC5Ze+IfY7S8jHyoyEHAAvxYboTmtRY
-                    MnJP3yAi091rlwIhAPDtghlY96QDszaRbnkHreP3eNS3lbMMrE3cdRssjqO6
+- If CBOR payload is not longer than 40 bytes, it will be displayed completely - copy the CBOR payload and jump directly to the step (4).
+- If CBOR payload is too long, it will be cut off with the three dots displayed by the end - proceed to the step (2).
+ 
+2) Paste the EM certificate from step (1) also to the PEM Decoder:
+https://www.ipvoid.com/pem-decoder/
+
+Decode, and read how long is the CBOR extension payload:
+1.3.6.1.4.1.11129.2.1.30  111 bytes
+
+3) Now, paste just the Base64 content from the PEM certificate (without the BEGIN CERTIFICATE / -----END CERTIFICATE----- markers):
+                    MIICQzCCAeqgAwIBAgIQeQQxx+jYVqIpMZOnKE+eWjAKBggqhkjOPQQDAjApMRMw
+                    EQYDVQQKEwpHb29nbGUgTExDMRIwEAYDVQQDEwlEcm9pZCBDQTMwHhcNMjYxMjA4
+                    MDQxMDA1WhcNMjYxMjIxMTg0NTQzWjA5MQwwCgYDVQQKEwNURUUxKTAnBgNVBAMT
+                    IDc5MDQzMWM3ZThkODU2YTIyOTMxOTNhNzI4NGY5ZTVhMFkwEwYHKoZIzj0CAQYI
+                    KoZIzj0DAQcDQgAEepEgD64WA3E9hlgtcxncf71qvxwZDnJ+pE1IbZfkeJd+SSCL
+                    0B5/GmmeBf0ThsCwrtiRdZmcsT21kLHj8v4nhaOB4zCB4DAdBgNVHQ4EFgQUNSnr
+                    XoOmr+6fy0HULVJEuvJ7Of8wHwYDVR0jBBgwFoAUlN0TYQbazfaboRhqewYO7GPG
+                    k+AwDwYDVR0TAQH/BAUwAwEB/zAOBgNVHQ8BAf8EBAMCAgQwfQYKKwYBBAHWeQIB
+                    HgRvpQECA2ZYaWFvbWkFowFoQVBQUk9WRUQCeEA3OWEyZDVmMjY0NGQ0N2UyNTli
+                    Y2NhMmNlZGRmYWY5M2FlMTJlMmU0MGQ1NDBlNjVlYWJjYTliNjU1NTUwNTg2BmVQ
+                    SE9ORQcaATUo7Qhmb3JhbmdlMAoGCCqGSM49BAMCA0cAMEQCICSk/uFU0deFgcuH
+                    3p74jO93WQiUMUF72ha6SQfw99+SAiBhbyIGrpIHTcLKXB6MSN5iySMI8f3XwA0Y
+                    CQUL8isvaw==
 
 into the Base64 to Hex converter:
 https://base64.guru/converter/decode/hex
 
-Convert:
-30820239308201dea00302010202110092f1f5a75e6cc29efd79af6682bdbba7300a06082a8648ce3d040302302931133011060355040a130a476f6f676c65204c4c43311230100603550403130944726f696420434133301e170d3236313230313033343530345a170d3236313231333136323533325a3039310c300a060355040a1303544545312930270603550403132039326631663561373565366363323965666437396166363638326264626261373059301306072a8648ce3d020106082a8648ce3d0301070342000494ad8ddf060da95ac7c1dbc1ed0b97c223755c7633ee76bfaa9d3f46a2cef68a2e4db1aa2bf1d268de1f008481c785e35a3e9ccc2c94b8eb46684a84221a3b24a381d63081d3301d0603551d0e041604142a62a2c431d70e22e07ebbd6a7cf36a53234b4d3301f0603551d2304183016801473809da60df0961c78c52cbfd3829ecbea6bc861300f0603551d130101ff040530030101ff300e0603551d0f0101ff0404030202043070060a2b06010401d67902011e0462a3010103674f6e65506c757305a30168415050524f56454402784034376566356532373262633130646531323439346363626336336364396133343933616435626161343765306533336632666365613938616133383666306637066550484f4e45300a06082a8648ce3d0403020349003046022100b965ef887d8ed2f231f2a32107000bf161ba139ad45832724fdf2022d3dd6b97022100f0ed821958f7a403b336916e7907ade3f778d4b795b30cac4ddc751b2c8ea3ba
+Convert and copy the HEX string:
+30820243308201eaa0030201020210790431c7e8d856a2293193a7284f9e5a300a06082a8648ce3d040302302931133011060355040a130a476f6f676c65204c4c43311230100603550403130944726f696420434133301e170d3236313230383034313030355a170d3236313232313138343534335a3039310c300a060355040a1303544545312930270603550403132037393034333163376538643835366132323933313933613732383466396535613059301306072a8648ce3d020106082a8648ce3d030107034200047a91200fae1603713d86582d7319dc7fbd6abf1c190e727ea44d486d97e478977e49208bd01e7f1a699e05fd1386c0b0aed89175999cb13db590b1e3f2fe2785a381e33081e0301d0603551d0e041604143529eb5e83a6afee9fcb41d42d5244baf27b39ff301f0603551d2304183016801494dd136106dacdf69ba1186a7b060eec63c693e0300f0603551d130101ff040530030101ff300e0603551d0f0101ff040403020204307d060a2b06010401d67902011e046fa5010203665869616f6d6905a30168415050524f56454402784037396132643566323634346434376532353962636361326365646466616639336165313265326534306435343065363565616263613962363535353530353836066550484f4e45071a013528ed08666f72616e6765300a06082a8648ce3d0403020347003044022024a4fee154d1d78581cb87de9ef88cef7759089431417bda16ba4907f0f7df920220616f2206ae92074dc2ca5c1e8c48de62c92308f1fdd7c00d1809050bf22b2f6b
 
-4) From that converted Hex string from step (3),
+4) Paste the complete leaf RKP certificate converted to HEX string from step (3) to e.g., Notepad++ on the PC.
+Paste also the incomplete CBOR extension payload HEX substring (without trailing dots) from step (1) to Notepad++ and remove spaces / replace " " to "":
+A5010203665869616F6D6905A30168415050524F5645440278403739613264356632363434643437
+
+Search for that HEX substring into the above complete HEX string. Cut off the head preceeding the substring.
+Read also the length in bytes from step (3) and multiply by 2 (each byte takes two characters when represented in HEX format):
+111 bytes x 2 = 222 characters
+
+Cut off the tail after the column N = 222 (for the given example):
+
+Head (cut off):
+30820243308201eaa0030201020210790431c7e8d856a2293193a7284f9e5a300a06082a8648ce3d040302302931133011060355040a130a476f6f676c65204c4c43311230100603550403130944726f696420434133301e170d3236313230383034313030355a170d3236313232313138343534335a3039310c300a060355040a1303544545312930270603550403132037393034333163376538643835366132323933313933613732383466396535613059301306072a8648ce3d020106082a8648ce3d030107034200047a91200fae1603713d86582d7319dc7fbd6abf1c190e727ea44d486d97e478977e49208bd01e7f1a699e05fd1386c0b0aed89175999cb13db590b1e3f2fe2785a381e33081e0301d0603551d0e041604143529eb5e83a6afee9fcb41d42d5244baf27b39ff301f0603551d2304183016801494dd136106dacdf69ba1186a7b060eec63c693e0300f0603551d130101ff040530030101ff300e0603551d0f0101ff040403020204307d060a2b06010401d67902011e046f
+
+CBOR extension payload (HEX):
+a5010203665869616f6d6905a30168415050524f56454402784037396132643566323634346434376532353962636361326365646466616639336165313265326534306435343065363565616263613962363535353530353836066550484f4e45071a013528ed08666f72616e6765
+
+Tail (cut off):
+300a06082a8648ce3d0403020347003044022024a4fee154d1d78581cb87de9ef88cef7759089431417bda16ba4907f0f7df920220616f2206ae92074dc2ca5c1e8c48de62c92308f1fdd7c00d1809050bf22b2f6b
+
+Now copy that complete CBOR extension payload converted to HEX string and proceed to the final step (5)
+
+5) From that converted Hex string from step (3),
 find the substring started with the offset from step (2) and with the length from step (1):
 A3 01 01 03 67 4F 6E 65 50 6C 75 73 05 A3 01 68 41 50 50 52 4F 56 45 44 02 78 40 34 37 65 66 35 65 32 37 32 62 63 31 30 64 65 31 32 34 39 34 63 63 62 63 36 33 63 64 39 61 33 34 39 33 61 64 35 62 61 61 34 37 65 30 65 33 33 66 32 66 63 65 61 39 38 61 61 33 38 36 66 30 66 37 06 65 50 48 4F 4E 45
 
-and paste into CBOR to JSON Converter:
+
+5) Paste the CBOR Provisioning Information Extension converted to HEX string from step (1) or step (4) onto the CBOR to JSON Converter:
 https://cbor.williamchong.cloud/
 
 Convert and read:
 {
-  "1": 1,
-  "3": "OnePlus",
+  "1": 2,
+  "3": "Xiaomi",
   "5": {
     "1": "APPROVED",
-    "2": "47ef5e272bc10de12494ccbc63cd9a3493ad5baa47e0e33f2fcea98aa386f0f7",
+    "2": "79a2d5f2644d47e259bcca2ceddfaf93ae12e2e40d540e65eabca9b655550586",
     "6": "PHONE"
-  }
+  },
+  "7": 20261101,
+  "8": "orange"
 }
 
 Similarly, the other RKP KBs will give:
-
-TAKR-48:
+TAKR-60:
 {
-  "1": 8,
-  "3": "OnePlus",
+  "1": 4,
+  "3": "Xiaomi",
   "5": {
     "1": "APPROVED",
-    "2": "8fb3370966fb8db9cab2554587d92f0096aef6fd4b48308bee768f7fbff3d34e",
-    "6": "TABLET"
-  }
+    "2": "79a2d5f2644d47e259bcca2ceddfaf93ae12e2e40d540e65eabca9b655550586",
+    "6": "PHONE"
+  },
+  "7": 20261101,
+  "8": "orange"
 }
 
 TAKR-49:
@@ -104,35 +134,6 @@ TAKR-50:
   }
 }
 
-TAKR-51:
-{
-  "1": 16,
-  "3": "Xiaomi",
-  "5": {
-    "1": "NOT_APPROVED"
-  }
-}
-
-TAKR-52:
-{
-  "1": 64,
-  "3": "Xiaomi",
-  "5": {
-    "1": "NOT_APPROVED"
-  }
-}
-
-TAKR-53:
-{
-  "1": 1,
-  "3": "OnePlus",
-  "5": {
-    "1": "APPROVED",
-    "2": "b79545c17194acd07b896aa2ecfce830024f6009b103557572d964f1419674b9",
-    "6": "PHONE"
-  }
-}
-
 TAKR-55:
 {
   "1": 4194304,
@@ -142,7 +143,20 @@ TAKR-55:
   }
 }
 
-For example, from TAKR-48 we read that it was created from OnePlus (field 3) TABLET (field 5.6)
+For example, from TAKR-50 we read that it was created on OnePlus (field 3) TABLET (field 5.6)
 and that 8 (field 1) certificates were issued during the last 30 days
 
-Basically, you can read the same information from the KA app, just that KA aapp does not decode/show also the useful field 5.6 (PHONE or TABLET) - present in five of eight currently available TAKR RKP KB files
+TAKR-60 and TAKR-61 were created on Xiaomi (field 3) PHONE (field 5.6), with vb_state=orange (field 8)
+
+However, leaf certificate for TAKR-61 was issued on  Dec 8 04:12:14 2026 GMT,
+while the leaf certificate for TAKR-60 was issued on Dec 8 04:24:08 2026 GMT (12 minutes later)
+
+Observe that the certification hash values from the fields (5.2) coincide.
+By comparing TAKR'60 and TAKR-61 KB files we can see that besides the common Google RKP root certificate (first from the bottom),
+also their second from the bottom CA certificates coincide
+
+Finally, from the CBOR Provisioning Information Extension field (1) we can see how the number of certificates issued during that 12 minutes had increased from 2 to 4
+
+KA app decodes/shows only the CBOR Provisioning Information Extension fields (1) and (3), displaying eg. for TAKR-60:
+Manufacturer: Xiaomi
+Number of certs issued during in last 30 days: 4
