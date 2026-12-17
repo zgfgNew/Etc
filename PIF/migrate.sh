@@ -193,6 +193,8 @@ spoofVendingFinger=0;
 #spoofVendingFinger="$FINGERPRINT";
 #verboseLogs=3;
 #SECURITY_PATCH="2026-11-05";
+ATTESTATION=1;
+#dummy="dummy";
 ### ### ### ### ### ### ### ### ### ###
 
 [ "$INSTALL" ] || item "Writing fields and properties to updated custom.pif.$FORMAT ...";
@@ -214,7 +216,22 @@ echo "$PRE"'ro.product.device'"$MID$DEVICE$POST";
 echo "$PRE"'ro.product.name'"$MID$PRODUCT$POST";
 echo "$SECPRE1$SECURITY_COMMENT$SECPRE2"'ro.build.version.security_patch'"$MID$SECURITY_PATCH$POST";
 echo "$PRE"'ro.board.first_api_level'"$MID"'32'"$POST";
-echo "$PRE"'ro.product.first_api_level'"$MID$DEVICE_INITIAL_SDK_INT$POST";
+### ### ### ### ### ### ### ### ### ###
+# my_migrate.sh changes
+first_api_level="$DEVICE_INITIAL_SDK_INT";
+if [ -n "$dummy" ]; then
+  first_api_level="$dummy";
+fi;
+echo "$PRE"'ro.product.first_api_level'"$MID$first_api_level$POST";
+if [ "$ATTESTATION" ]; then
+  echo "$N$CMNT Attestation Fields";
+  echo "$PRE"'MANUFACTURER_FOR_ATTESTATION'"$MID$MANUFACTURER$POST";
+  echo "$PRE"'BRAND_FOR_ATTESTATION'"$MID$BRAND$POST";
+  echo "$PRE"'MODEL_FOR_ATTESTATION'"$MID$MODEL$POST";
+  echo "$PRE"'DEVICE_FOR_ATTESTATION'"$MID$DEVICE$POST";
+  echo "$PRE"'PRODUCT_FOR_ATTESTATION'"$MID$PRODUCT$POST";
+fi;
+### ### ### ### ### ### ### ### ### ###
 if [ "$ADVANCED" ]; then
   echo "$N$CMNT Advanced Settings";
   for SETTING in $ADVSETTINGS; do
