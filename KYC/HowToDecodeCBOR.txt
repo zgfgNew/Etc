@@ -1,3 +1,5 @@
+# zgfg @ xda © Dec 2026 - All Rights Reserved
+
 How to decode CBOR (Concise Binary Object Representation) 1.3.6.1.4.1.11129.2.1.30 Provisioning Information Extension from an RKP KB file,
 eg. from TAKR-61, downloaded from:
 https://keybox.kowx712.cc/
@@ -29,7 +31,7 @@ A5 01 02 03 66 58 69 61 6F 6D 69 05 A3 01 68 41 50 50 52 4F 56 45 44 02 78 40 37
 - If CBOR payload is not longer than 40 bytes, it will be displayed completely - copy the CBOR payload and jump directly to the step (4).
 - If CBOR payload is too long, it will be cut off with the three dots displayed by the end - proceed to the step (2).
  
-2) Paste the EM certificate from step (1) also to the PEM Decoder:
+2) Paste the certificate from step (1) also to the PEM Decoder:
 https://www.ipvoid.com/pem-decoder/
 
 Decode, and read how long is the CBOR extension payload:
@@ -76,7 +78,7 @@ Tail (cut off):
 
 Now copy that complete CBOR extension payload converted to HEX string and proceed to the final step (5)
 
-5) Paste the CBOR Provisioning Information Extension converted to HEX string from step (1) or step (4) onto the CBOR to JSON Converter:
+5) Paste the CBOR Provisioning Information Extension converted to HEX string from step (1) or step (4) into the CBOR to JSON Converter:
 https://cbor.williamchong.cloud/
 
 Convert and read:
@@ -106,17 +108,6 @@ TAKR-60:
   "8": "orange"
 }
 
-TAKR-49:
-{
-  "1": 2,
-  "3": "Nothing",
-  "5": {
-    "1": "APPROVED",
-    "2": "d3caac3bf910025bdf5cd56f0a4929076cf7499fac595bf03d3d93d0fc4742c4",
-    "6": "PHONE"
-  }
-}
-
 TAKR-50:
 {
   "1": 8,
@@ -128,17 +119,30 @@ TAKR-50:
   }
 }
 
-TAKR-55:
+TAKR-81:
 {
-  "1": 4194304,
-  "3": "Google",
+  "1": 64,
+  "3": "Xiaomi",
   "5": {
-    "1": "NOT_APPROVED"
-  }
+    "1": "APPROVED",
+    "2": "027d04497f4ce4c35c2925afc1888bceb102adbaad5f0b45e865aac69e74967f",
+    "3": "APPROVED",
+    "4": "POCO/peridot_eea/peridot:15/AQ3A.240912.001/OS2.0.107.0.VNPEUXM:user/release-keys",
+    "6": "PHONE"
+  },
+  "7": 20250401,
+  "8": "green"
 }
 
-For example, from TAKR-50 we read that it was created on OnePlus (field 3) TABLET (field 5.6)
-and that 8 (field 1) certificates were issued during the last 30 days
+For example, from TAKR-81 we read that it was created on Xiaomi (field 3) PHONE (field 5.6),
+with fingerprint (field 5.4), readining Poco, Android 15 ROM:
+POCO/peridot_eea/peridot:15/AQ3A.240912.001/OS2.0.107.0.VNPEUXM:user/release-keys
+and Security Patch Date (field 7) 20250401
+as APPROVED (field 5.3) and vb_state=orange (field 8)
+and that 64 (field 1) certificates were issued during the last 30 days
+
+Btw, from the certificate Subject we can also see that KB was taken from Strongbox
+O=Strongbox
 
 TAKR-60 and TAKR-61 were created on Xiaomi (field 3) PHONE (field 5.6), with vb_state=orange (field 8)
 
