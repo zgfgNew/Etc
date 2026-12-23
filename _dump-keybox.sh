@@ -233,7 +233,7 @@ cat "$CER" | sed 's/^[ \t]*//' | \
   sed 's/^/  /' | sed 's/^[ ]*Certificate:/\nCERTIFICATE:/' >> "$TXT";
 echo "" >> "$TXT";
 
-KnownManufacturersList='Google|OnePlus|Nothing|Xiaomi|nubia|LENOVO|realme'
+KnownManufacturersList="Google|OnePlus|Nothing|Xiaomi|nubia|LENOVO|realme|motorola";
 # Extract Manufacturers
 ManufacturersList=$(cat "$CER" | sed 's/^[ \t]*//' | \
   grep -A1 '1\.3\.6\.1\.4\.1\.11129\.2\.1\.30:' | \
