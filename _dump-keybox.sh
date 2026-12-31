@@ -233,11 +233,17 @@ cat "$CER" | sed 's/^[ \t]*//' | \
   sed 's/^/  /' | sed 's/^[ ]*Certificate:/\nCERTIFICATE:/' >> "$TXT";
 echo "" >> "$TXT";
 
-KnownManufacturersList="Google|OnePlus|Nothing|Xiaomi|nubia|LENOVO|realme|motorola";
-# Extract Manufacturers
-ManufacturersList=$(cat "$CER" | sed 's/^[ \t]*//' | \
-  grep -A1 '1\.3\.6\.1\.4\.1\.11129\.2\.1\.30:' | \
-  grep -Eio "($KnownManufacturersList)");
+# Find CBOR PIE
+EncodedPIE=$(cat "$CER" | sed 's/^[ \t]*//' | grep -A1 '1\.3\.6\.1\.4\.1\.11129\.2\.1\.30:');
+
+# Parse CBOR PIE
+if [ -n "$EncodedPIE" ]; then
+  KnownManufacturersList="Google|OnePlus|Nothing|Xiaomi|nubia|LENOVO|realme|motorola";
+  ManufacturersList=$(echo "$EncodedPIE" | grep -Eio "($KnownManufacturersList)");
+  DeviceTypesList=$(echo "$EncodedPIE" | grep -Eio "PHONE|TABLET");
+  ApprovalsList=$(echo "$EncodedPIE" | grep -Eio "APPROVED|NOT_APPROVED");
+  VBStatesList=$(echo "$EncodedPIE" | grep -Eio "green|orange|black");
+fi;
 
 # Extract Public Key Algorithms
 AlgorithmsList=$(cat "$TXT" | grep 'Public Key Algorithm:' | \
@@ -429,7 +435,34 @@ fi;
 if [ -n "$ManufacturersList" ]; then
   set -- $ManufacturersList;
   Manufacturer="$1";
-  myPrint "Manufacturer: $Manufacturer" >> "$TXT";
+fi;
+if [ -n "$DeviceTypesList" ]; then
+  set -- $DeviceTypesList;
+  DeviceType="$1";
+fi;
+if [ -n "$ApprovalsList" ]; then
+  set -- $ApprovalsList;
+  Approval="$1";
+fi;
+if [ -n "$VBStatesList" ]; then
+  set -- $VBStatesList;
+  VBState="$1";
+fi;
+PIE="$Manufacturer";
+if [ -n "$PIE" -a -n "$DeviceType" ]; then
+  PIE="$PIE / ";
+fi;
+PIE="$PIE$DeviceType";
+if [ -n "$PIE" -a -n "$Approval" ]; then
+  PIE="$PIE / ";
+fi;
+PIE="$PIE$Approval";
+if [ -n "$PIE" -a -n "$VBState" ]; then
+  PIE="$PIE / ";
+fi;
+PIE="$PIE$VBState";
+if [ -n "$PIE" ]; then
+  myPrint "CBOR PIE: $PIE" >> "$TXT";
 fi;
 
 myPrint "KeyBox valid since $NBBest" >> "$TXT";
